@@ -1,0 +1,73 @@
+import type { AnimalTemplate } from '../types';
+
+export const animalTemplates: AnimalTemplate[] = [
+  {
+    species: 'black_cat',
+    defaultName: 'Kuro',
+    ability: 'distract',
+    abilityCooldown: 2,
+    description: 'A sleek black cat that senses cursed spirits and distracts enemies.',
+    adoptionSceneId: 'animal_black_cat_adopt',
+    flavorText: '"Cats have always sensed what humans cannot. This one walks beside a sorcerer."',
+    baseAbilityPower: 0,
+    emoji: '🐱',
+  },
+  {
+    species: 'wolf',
+    defaultName: 'Ōkami',
+    ability: 'pounce',
+    abilityCooldown: 2,
+    description: 'A fierce wolf that charges at enemies with cursed energy-enhanced speed.',
+    adoptionSceneId: 'animal_wolf_adopt',
+    flavorText: '"Wolves were the first companions of warriors. This one chose you."',
+    baseAbilityPower: 25,
+    emoji: '🐺',
+  },
+  {
+    species: 'eagle',
+    defaultName: 'Takashi',
+    ability: 'scout',
+    abilityCooldown: 3,
+    description: 'A sharp-eyed eagle that scouts enemy weaknesses before battle.',
+    adoptionSceneId: 'animal_eagle_adopt',
+    flavorText: '"From great heights, all weaknesses are visible. Let the eagle be your eyes."',
+    baseAbilityPower: 0,
+    emoji: '🦅',
+  },
+  {
+    species: 'fox',
+    defaultName: 'Kitsune',
+    ability: 'tracking',
+    abilityCooldown: 4,
+    description: 'A cunning fox that can track hidden enemies and unlock secret paths.',
+    adoptionSceneId: 'animal_fox_adopt',
+    flavorText: '"Foxes are tricksters — but one bound to a sorcerer becomes something greater."',
+    baseAbilityPower: 0,
+    emoji: '🦊',
+  },
+  {
+    species: 'white_tiger',
+    defaultName: 'Byakko',
+    ability: 'heal',
+    abilityCooldown: 3,
+    description: 'A white tiger infused with positive energy that restores the sorcerer\'s health.',
+    adoptionSceneId: 'animal_tiger_adopt',
+    flavorText: '"The white tiger of the west — harbinger of purity and restoration."',
+    baseAbilityPower: 30,
+    emoji: '🐯',
+  },
+  {
+    species: 'cursed_dragon',
+    defaultName: 'Ryū',
+    ability: 'cursed_breath',
+    abilityCooldown: 3,
+    description: 'A small cursed spirit dragon that unleashes cursed energy breath in battle.',
+    adoptionSceneId: 'animal_dragon_adopt',
+    flavorText: '"Not all cursed spirits are enemies. Some become the most loyal companions."',
+    baseAbilityPower: 45,
+    emoji: '🐉',
+  },
+];
+
+export const templateBySpecies = (species: import('../types').AnimalSpecies) =>
+  animalTemplates.find(a => a.species === species);
