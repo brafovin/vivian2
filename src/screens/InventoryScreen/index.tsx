@@ -15,12 +15,12 @@ export function InventoryScreen() {
   return (
     <div className="min-h-screen bg-jjk-black flex flex-col">
       <div className="bg-jjk-dark border-b border-jjk-border px-6 py-4 flex items-center justify-between">
-        <h2 className="text-2xl font-title text-jjk-white">🎒 Status & Inventory</h2>
+        <h2 className="text-2xl font-title text-jjk-white">🎒 Status & Inventar</h2>
         <button
           onClick={() => dispatch({ type: 'NAVIGATE_TO_SCREEN', payload: 'world_map' })}
           className="text-jjk-gray hover:text-jjk-white transition-colors text-sm"
         >
-          ← Back to Map
+          ← Zurück zur Karte
         </button>
       </div>
 
@@ -29,7 +29,7 @@ export function InventoryScreen() {
 
           {/* Character Stats */}
           <div className="bg-jjk-panel border border-jjk-border rounded-xl p-5">
-            <h3 className="font-title text-jjk-white text-lg mb-4">Sorcerer Status</h3>
+            <h3 className="font-title text-jjk-white text-lg mb-4">Zauberer-Status</h3>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-14 h-14 rounded-full bg-jjk-red/20 border-2 border-jjk-red flex items-center justify-center text-2xl font-bold text-jjk-red">
                 {player.name.charAt(0)}
@@ -42,9 +42,9 @@ export function InventoryScreen() {
             </div>
 
             <div className="space-y-3">
-              <ProgressBar value={player.stats.hp} max={player.stats.maxHp} color="#c0392b" label="HP" />
-              <ProgressBar value={player.stats.cursedEnergy} max={player.stats.maxCursedEnergy} color="#6a0dad" label="Cursed Energy" />
-              <ProgressBar value={player.progression.experience} max={player.progression.experienceToNext} color="#f0c040" label="EXP" />
+              <ProgressBar value={player.stats.hp} max={player.stats.maxHp} color="#c0392b" label="LP" />
+              <ProgressBar value={player.stats.cursedEnergy} max={player.stats.maxCursedEnergy} color="#6a0dad" label="Fluchenergie" />
+              <ProgressBar value={player.progression.experience} max={player.progression.experienceToNext} color="#f0c040" label="EP" />
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-3 text-center">
@@ -62,7 +62,7 @@ export function InventoryScreen() {
               ))}
               {player.progression.statPoints > 0 && (
                 <div className="bg-jjk-gold/10 border border-jjk-gold/40 rounded-lg p-2">
-                  <div className="text-xs text-jjk-gold">FREE</div>
+                  <div className="text-xs text-jjk-gold">FREI</div>
                   <div className="font-bold text-jjk-gold text-lg">+{player.progression.statPoints}</div>
                 </div>
               )}
@@ -72,7 +72,7 @@ export function InventoryScreen() {
           {/* Weapon & Techniques */}
           <div className="space-y-4">
             <div className="bg-jjk-panel border border-jjk-border rounded-xl p-5">
-              <h3 className="font-title text-jjk-white text-lg mb-3">Equipped Weapon</h3>
+              <h3 className="font-title text-jjk-white text-lg mb-3">Ausgerüstete Waffe</h3>
               {equippedWeapon && (
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-3xl">{equippedWeapon.emoji}</span>
@@ -82,7 +82,7 @@ export function InventoryScreen() {
                   </div>
                 </div>
               )}
-              <div className="text-sm text-jjk-gray mb-3">Switch Weapon:</div>
+              <div className="text-sm text-jjk-gray mb-3">Waffe wechseln:</div>
               <div className="grid grid-cols-4 gap-2">
                 {weapons.map(w => (
                   <button
@@ -102,7 +102,7 @@ export function InventoryScreen() {
             </div>
 
             <div className="bg-jjk-panel border border-jjk-purple/30 rounded-xl p-5">
-              <h3 className="font-title text-jjk-white text-lg mb-3">Cursed Techniques</h3>
+              <h3 className="font-title text-jjk-white text-lg mb-3">Fluchtechniken</h3>
               <div className="space-y-2">
                 {player.techniqueIds.map(tid => {
                   const tech = techniqueById(tid);
@@ -120,7 +120,7 @@ export function InventoryScreen() {
                         <span>{tech.emoji}</span>
                         <div>
                           <div className="text-sm font-semibold text-jjk-white">{tech.name}</div>
-                          <div className="text-xs text-jjk-gray">DMG: {tech.basePower} · CE: {tech.ceCost}</div>
+                          <div className="text-xs text-jjk-gray">SCH: {tech.basePower} · FE: {tech.ceCost}</div>
                         </div>
                       </div>
                     </div>
@@ -132,9 +132,9 @@ export function InventoryScreen() {
 
           {/* Items */}
           <div className="bg-jjk-panel border border-jjk-border rounded-xl p-5 md:col-span-2">
-            <h3 className="font-title text-jjk-white text-lg mb-3">Items</h3>
+            <h3 className="font-title text-jjk-white text-lg mb-3">Gegenstände</h3>
             {state.inventory.items.length === 0 ? (
-              <p className="text-jjk-gray text-sm">No items. Defeat enemies and explore to find items.</p>
+              <p className="text-jjk-gray text-sm">Keine Gegenstände. Besiege Feinde und erkunde die Welt, um Gegenstände zu finden.</p>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {state.inventory.items.map(item => (
@@ -148,7 +148,7 @@ export function InventoryScreen() {
                         onClick={() => dispatch({ type: 'USE_ITEM', payload: item.id })}
                         className="mt-2 text-xs px-2 py-1 border border-jjk-border rounded hover:border-jjk-red text-jjk-gray hover:text-jjk-white transition-colors w-full"
                       >
-                        Use
+                        Benutzen
                       </button>
                     )}
                   </div>

@@ -7,11 +7,11 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'narrator', text: 'In this world, negative human emotions — grief, fear, hatred — give rise to Cursed Spirits.' },
-      { speakerId: 'narrator', text: 'These spirits prey on humanity from the shadows.' },
-      { speakerId: 'narrator', text: 'Jujutsu sorcerers — those who can perceive and combat cursed energy — are humanity\'s only defense.' },
-      { speakerId: 'narrator', text: 'Today, a new sorcerer arrives at Tokyo Jujutsu High...' },
-      { speakerId: 'narrator', text: 'That sorcerer... is you.' },
+      { speakerId: 'narrator', text: 'In dieser Welt geben negative menschliche Emotionen — Trauer, Angst, Hass — Fluchgeistern das Leben.' },
+      { speakerId: 'narrator', text: 'Diese Geister stellen der Menschheit aus dem Schatten heraus nach.' },
+      { speakerId: 'narrator', text: 'Jujutsu-Zauberer — jene, die Fluchenergie wahrnehmen und bekämpfen können — sind die einzige Verteidigung der Menschheit.' },
+      { speakerId: 'narrator', text: 'Heute kommt ein neuer Zauberer an der Tokioter Jujutsu-Oberschule an...' },
+      { speakerId: 'narrator', text: 'Dieser Zauberer... bist du.' },
     ],
     nextSceneId: 'prologue_002',
   },
@@ -22,26 +22,26 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'narrator', text: 'The gates of Tokyo Jujutsu High stand before you. The air itself feels different here — heavy with cursed energy.' },
-      { speakerId: 'gojo', emotion: 'smiling', text: 'Oh? You must be the new student. I\'m Gojo Satoru. You\'ve probably heard of me.', portraitSide: 'right' },
-      { speakerId: 'player', text: '(The man in front of you radiates an absurd amount of cursed energy — even through the blindfold.)' },
+      { speakerId: 'narrator', text: 'Die Tore der Tokioter Jujutsu-Oberschule stehen vor dir. Die Luft selbst fühlt sich anders an — schwer vor Fluchenergie.' },
+      { speakerId: 'gojo', emotion: 'smiling', text: 'Oh? Du musst der neue Schüler sein. Ich bin Gojo Satoru. Du hast wahrscheinlich von mir gehört.', portraitSide: 'right' },
+      { speakerId: 'player', text: '(Der Mann vor dir strahlt eine absurde Menge Fluchenergie aus — selbst durch die Augenbinde hindurch.)' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'I\'ve heard you\'re the strongest.',
+        text: 'Ich habe gehört, du bist der Stärkste.',
         nextSceneId: 'prologue_003a',
         effects: [{ type: 'add_relationship', target: 'gojo', value: 8 }],
       },
       {
         id: 'c2',
-        text: 'I\'m just here to train.',
+        text: 'Ich bin nur hier, um zu trainieren.',
         nextSceneId: 'prologue_003b',
         effects: [{ type: 'add_relationship', target: 'gojo', value: 5 }],
       },
       {
         id: 'c3',
-        text: 'I plan to surpass you someday.',
+        text: 'Ich werde dich eines Tages übertreffen.',
         nextSceneId: 'prologue_003c',
         effects: [{ type: 'add_relationship', target: 'gojo', value: 10 }],
       },
@@ -54,8 +54,8 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'gojo', emotion: 'happy', text: 'That\'s right! The one and only! I like that you know your facts.', portraitSide: 'right' },
-      { speakerId: 'gojo', emotion: 'smiling', text: 'You\'ll meet the others soon enough. Try not to get killed in your first week!', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'happy', text: 'Stimmt! Der Eine und Einzige! Ich mag es, dass du deine Fakten kennst.', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'smiling', text: 'Du wirst die anderen bald genug kennenlernen. Versuch nicht, in deiner ersten Woche zu sterben!', portraitSide: 'right' },
     ],
     nextSceneId: 'prologue_004',
     affinityChanges: { gojo: 2 },
@@ -68,8 +68,8 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'gojo', emotion: 'neutral', text: 'Just training, huh? That\'s a good mindset. Most who come here seeking glory end up dead.', portraitSide: 'right' },
-      { speakerId: 'gojo', emotion: 'smiling', text: 'Meet the others in the courtyard. Your journey starts now.', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'neutral', text: 'Nur Training, hm? Das ist eine gute Einstellung. Die meisten, die hier Ruhm suchen, enden tot.', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'smiling', text: 'Triff die anderen im Innenhof. Deine Reise beginnt jetzt.', portraitSide: 'right' },
     ],
     nextSceneId: 'prologue_004',
     onEnterEffects: [{ type: 'set_flag', target: 'met_gojo', value: true }],
@@ -81,8 +81,8 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'gojo', emotion: 'surprised', text: 'Oh? Now THAT\'s something I don\'t hear often.', portraitSide: 'right' },
-      { speakerId: 'gojo', emotion: 'smiling', text: 'I\'ll be looking forward to it. Get strong. The world needs it.', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'surprised', text: 'Oh? Das ist etwas, das ich selten höre.', portraitSide: 'right' },
+      { speakerId: 'gojo', emotion: 'smiling', text: 'Ich freue mich darauf. Werde stark. Die Welt braucht es.', portraitSide: 'right' },
     ],
     nextSceneId: 'prologue_004',
     affinityChanges: { gojo: 5 },
@@ -95,15 +95,15 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_courtyard',
     lines: [
-      { speakerId: 'narrator', text: 'In the courtyard, you find three students already gathered.' },
-      { speakerId: 'yuji', emotion: 'happy', text: 'Hey! You must be the new student! I\'m Yuji Itadori. Nice to meet you!', portraitSide: 'left' },
-      { speakerId: 'megumi', emotion: 'neutral', text: 'Fushiguro Megumi. Don\'t get in my way and we\'ll be fine.', portraitSide: 'right' },
-      { speakerId: 'nobara', emotion: 'serious', text: 'Kugisaki Nobara. I\'m going to be the best here, just so you know.', portraitSide: 'left' },
+      { speakerId: 'narrator', text: 'Im Innenhof findest du drei Schüler, die bereits versammelt sind.' },
+      { speakerId: 'yuji', emotion: 'happy', text: 'Hey! Du musst der neue Schüler sein! Ich bin Yuji Itadori. Schön, dich kennenzulernen!', portraitSide: 'left' },
+      { speakerId: 'megumi', emotion: 'neutral', text: 'Fushiguro Megumi. Komm mir nicht in die Quere und alles wird gut.', portraitSide: 'right' },
+      { speakerId: 'nobara', emotion: 'serious', text: 'Kugisaki Nobara. Ich werde die Beste hier sein, das sei dir schon mal gesagt.', portraitSide: 'left' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'Good to meet you all. Let\'s get strong together.',
+        text: 'Schön, euch alle kennenzulernen. Lasst uns gemeinsam stark werden.',
         nextSceneId: 'prologue_005',
         effects: [
           { type: 'add_relationship', target: 'yuji', value: 10 },
@@ -113,7 +113,7 @@ export const prologueScenes: SceneRegistry = {
       },
       {
         id: 'c2',
-        text: 'I\'m here to be the strongest. Stay out of my way.',
+        text: 'Ich bin hier, um der Stärkste zu werden. Bleibt mir aus dem Weg.',
         nextSceneId: 'prologue_005',
         effects: [
           { type: 'add_relationship', target: 'yuji', value: 2 },
@@ -123,7 +123,7 @@ export const prologueScenes: SceneRegistry = {
       },
       {
         id: 'c3',
-        text: 'I look forward to training alongside you.',
+        text: 'Ich freue mich darauf, zusammen mit euch zu trainieren.',
         nextSceneId: 'prologue_005',
         effects: [
           { type: 'add_relationship', target: 'yuji', value: 8 },
@@ -145,9 +145,9 @@ export const prologueScenes: SceneRegistry = {
     locationId: 'tokyo_jujutsu_high',
     backgroundKey: 'bg_tokyo_school',
     lines: [
-      { speakerId: 'narrator', text: 'Your life as a jujutsu sorcerer begins.' },
-      { speakerId: 'narrator', text: 'Friendships to forge. Enemies to defeat. Power to claim.' },
-      { speakerId: 'narrator', text: 'The world of curses awaits you.' },
+      { speakerId: 'narrator', text: 'Dein Leben als Jujutsu-Zauberer beginnt.' },
+      { speakerId: 'narrator', text: 'Freundschaften zu schließen. Feinde zu besiegen. Macht zu erlangen.' },
+      { speakerId: 'narrator', text: 'Die Welt der Flüche erwartet dich.' },
     ],
     nextSceneId: 'world_map_open',
     onEnterEffects: [{ type: 'set_flag', target: 'prologue_complete', value: true }],

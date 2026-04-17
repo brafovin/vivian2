@@ -7,12 +7,12 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'narrator', text: 'You arrive at Kyoto Jujutsu High. The atmosphere here is more formal, more traditional.' },
+      { speakerId: 'narrator', text: 'Du kommst an der Kyotoer Jujutsu-Oberschule an. Die Atmosphäre hier ist formeller, traditioneller.' },
     ],
     choices: [
-      { id: 'c1', text: 'Find Todo', nextSceneId: 'kyoto_todo_intro_001' },
-      { id: 'c2', text: 'Find Maki', nextSceneId: 'kyoto_maki_intro_001' },
-      { id: 'c3', text: 'Train in the Kyoto courtyard', nextSceneId: 'kyoto_training_001' },
+      { id: 'c1', text: 'Todo suchen', nextSceneId: 'kyoto_todo_intro_001' },
+      { id: 'c2', text: 'Maki suchen', nextSceneId: 'kyoto_maki_intro_001' },
+      { id: 'c3', text: 'Im Kyoto-Innenhof trainieren', nextSceneId: 'kyoto_training_001' },
     ],
   },
 
@@ -22,25 +22,25 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'todo', emotion: 'happy', text: 'YOU! I\'ve been waiting for a worthy opponent!', portraitSide: 'left' },
-      { speakerId: 'todo', emotion: 'serious', text: 'But first — what\'s your type? In women... or men, whatever. Someone you\'d dedicate your heart to!', portraitSide: 'left' },
+      { speakerId: 'todo', emotion: 'happy', text: 'DU! Ich habe auf einen würdigen Gegner gewartet!', portraitSide: 'left' },
+      { speakerId: 'todo', emotion: 'serious', text: 'Aber zuerst — was ist dein Typ? Bei Frauen... oder Männern, egal. Jemand, dem du dein Herz widmen würdest!', portraitSide: 'left' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'Someone with strength — not just physical, but of spirit.',
+        text: 'Jemand mit Stärke — nicht nur physisch, sondern im Geist.',
         nextSceneId: 'kyoto_todo_bestfriend_001',
         effects: [{ type: 'add_relationship', target: 'todo', value: 20 }],
       },
       {
         id: 'c2',
-        text: 'Someone kind, who never gives up.',
+        text: 'Jemanden Freundliches, das nie aufgibt.',
         nextSceneId: 'kyoto_todo_bestfriend_001',
         effects: [{ type: 'add_relationship', target: 'todo', value: 15 }],
       },
       {
         id: 'c3',
-        text: 'That\'s... a strange question.',
+        text: 'Das ist... eine seltsame Frage.',
         nextSceneId: 'kyoto_todo_disappoint_001',
         effects: [{ type: 'add_relationship', target: 'todo', value: -5 }],
       },
@@ -53,9 +53,9 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'todo', emotion: 'happy', text: 'MAGNIFICENT! That answer! We have the same type!', portraitSide: 'left' },
-      { speakerId: 'todo', emotion: 'serious', text: 'You and I — we are BEST FRIENDS from this moment forward!', portraitSide: 'left' },
-      { speakerId: 'narrator', text: 'Todo claps you on the shoulder with enough force to rattle your bones.' },
+      { speakerId: 'todo', emotion: 'happy', text: 'GROSSARTIG! Diese Antwort! Wir haben denselben Typ!', portraitSide: 'left' },
+      { speakerId: 'todo', emotion: 'serious', text: 'Du und ich — wir sind ab diesem Moment BESTE FREUNDE!', portraitSide: 'left' },
+      { speakerId: 'narrator', text: 'Todo klopft dir auf die Schulter mit einer Kraft, die deine Knochen erschüttert.' },
     ],
     nextSceneId: 'kyoto_arrival_001',
     affinityChanges: { todo: 10 },
@@ -68,8 +68,8 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'todo', emotion: 'angry', text: 'A strange question?! You have no passion! Absolutely pathetic!', portraitSide: 'left' },
-      { speakerId: 'todo', emotion: 'serious', text: 'We\'ll talk again when you figure out what you want from life.', portraitSide: 'left' },
+      { speakerId: 'todo', emotion: 'angry', text: 'Eine seltsame Frage?! Du hast keine Leidenschaft! Absolut erbärmlich!', portraitSide: 'left' },
+      { speakerId: 'todo', emotion: 'serious', text: 'Wir reden wieder, wenn du herausgefunden hast, was du vom Leben willst.', portraitSide: 'left' },
     ],
     nextSceneId: 'kyoto_arrival_001',
   },
@@ -80,18 +80,18 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'maki', emotion: 'neutral', text: 'You made it to Kyoto. What do you want?', portraitSide: 'right' },
+      { speakerId: 'maki', emotion: 'neutral', text: 'Du bist bis nach Kyoto gekommen. Was willst du?', portraitSide: 'right' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'I want to train with you. Your weapon skills are something else.',
+        text: 'Ich möchte mit dir trainieren. Deine Waffenkünste sind außergewöhnlich.',
         nextSceneId: 'kyoto_maki_training_001',
         effects: [{ type: 'add_relationship', target: 'maki', value: 10 }],
       },
       {
         id: 'c2',
-        text: 'How did you get so strong without cursed energy?',
+        text: 'Wie bist du so stark geworden ohne Fluchenergie?',
         nextSceneId: 'kyoto_maki_backstory_001',
         effects: [{ type: 'add_relationship', target: 'maki', value: 8 }],
         requiresRelationship: { npcId: 'maki', minScore: 15 },
@@ -105,9 +105,9 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'maki', emotion: 'serious', text: 'Training? Fine. But don\'t hold back just because I don\'t have cursed energy.', portraitSide: 'right' },
-      { speakerId: 'narrator', text: 'You spar with Maki. Her speed and precision are extraordinary — she reads every one of your moves.' },
-      { speakerId: 'maki', emotion: 'neutral', text: 'Not bad. You\'re worth training with.', portraitSide: 'right' },
+      { speakerId: 'maki', emotion: 'serious', text: 'Training? Na gut. Aber halt dich nicht zurück, nur weil ich keine Fluchenergie habe.', portraitSide: 'right' },
+      { speakerId: 'narrator', text: 'Du kämpfst mit Maki. Ihre Geschwindigkeit und Präzision sind außergewöhnlich — sie liest jeden deiner Züge.' },
+      { speakerId: 'maki', emotion: 'neutral', text: 'Nicht schlecht. Du bist es wert, mit dir zu trainieren.', portraitSide: 'right' },
     ],
     nextSceneId: 'kyoto_arrival_001',
     affinityChanges: { maki: 5 },
@@ -119,9 +119,9 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'maki', emotion: 'serious', text: 'The Zenin clan treated me like garbage for being born without cursed energy.', portraitSide: 'right' },
-      { speakerId: 'maki', emotion: 'angry', text: 'So I trained harder than anyone. I\'ll prove that cursed energy is just a crutch.', portraitSide: 'right' },
-      { speakerId: 'maki', emotion: 'neutral', text: 'What makes you strong is what\'s inside you. Remember that.', portraitSide: 'right' },
+      { speakerId: 'maki', emotion: 'serious', text: 'Der Zenin-Clan hat mich wie Dreck behandelt, weil ich ohne Fluchenergie geboren wurde.', portraitSide: 'right' },
+      { speakerId: 'maki', emotion: 'angry', text: 'Also habe ich härter trainiert als alle anderen. Ich werde beweisen, dass Fluchenergie nur eine Krücke ist.', portraitSide: 'right' },
+      { speakerId: 'maki', emotion: 'neutral', text: 'Was dich stark macht, ist das, was in dir steckt. Vergiss das nie.', portraitSide: 'right' },
     ],
     nextSceneId: 'kyoto_arrival_001',
     affinityChanges: { maki: 8 },
@@ -133,7 +133,7 @@ export const kyotoScenes: SceneRegistry = {
     locationId: 'kyoto_jujutsu_high',
     backgroundKey: 'bg_kyoto_school',
     lines: [
-      { speakerId: 'narrator', text: 'You train in the Kyoto courtyard. The different environment challenges your body in new ways.' },
+      { speakerId: 'narrator', text: 'Du trainierst im Kyoto-Innenhof. Die andere Umgebung fordert deinen Körper auf neue Weise heraus.' },
     ],
     nextSceneId: 'kyoto_arrival_001',
   },

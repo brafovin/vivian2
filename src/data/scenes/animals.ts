@@ -7,13 +7,13 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'The forest outskirts of Tokyo. Cursed energy flows here, but also a strange sense of calm.' },
-      { speakerId: 'narrator', text: 'Among the trees, you sense the presence of unusual creatures.' },
+      { speakerId: 'narrator', text: 'Der Waldrand von Tokio. Fluchenergie strömt hier, aber auch ein seltsames Gefühl der Ruhe.' },
+      { speakerId: 'narrator', text: 'Zwischen den Bäumen spürst du die Anwesenheit ungewöhnlicher Wesen.' },
     ],
     choices: [
-      { id: 'c1', text: 'Look for an animal companion', nextSceneId: 'forest_choose_animal' },
-      { id: 'c2', text: 'Train in the forest', nextSceneId: 'forest_training_001' },
-      { id: 'c3', text: 'Explore for cursed spirits', nextSceneId: 'forest_combat_001' },
+      { id: 'c1', text: 'Nach einem Tierbegleiter suchen', nextSceneId: 'forest_choose_animal' },
+      { id: 'c2', text: 'Im Wald trainieren', nextSceneId: 'forest_training_001' },
+      { id: 'c3', text: 'Nach Fluchgeistern suchen', nextSceneId: 'forest_combat_001' },
     ],
   },
 
@@ -23,13 +23,13 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'As you walk through the forest, several animals watch you with unusual intelligence...' },
+      { speakerId: 'narrator', text: 'Während du durch den Wald gehst, beobachten dich mehrere Tiere mit ungewöhnlicher Intelligenz...' },
     ],
     choices: [
-      { id: 'c1', text: 'Approach the black cat', nextSceneId: 'animal_black_cat_adopt' },
-      { id: 'c2', text: 'Approach the large wolf', nextSceneId: 'animal_wolf_adopt' },
-      { id: 'c3', text: 'Look for the eagle above', nextSceneId: 'animal_eagle_adopt' },
-      { id: 'c4', text: 'Follow the fox trail', nextSceneId: 'animal_fox_adopt' },
+      { id: 'c1', text: 'Der schwarzen Katze nähern', nextSceneId: 'animal_black_cat_adopt' },
+      { id: 'c2', text: 'Dem großen Wolf nähern', nextSceneId: 'animal_wolf_adopt' },
+      { id: 'c3', text: 'Nach dem Adler oben schauen', nextSceneId: 'animal_eagle_adopt' },
+      { id: 'c4', text: 'Der Fuchsspur folgen', nextSceneId: 'animal_fox_adopt' },
     ],
   },
 
@@ -39,20 +39,20 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'A sleek black cat steps out from behind a tree. Its eyes glow faintly — cursed energy resonates within it.' },
-      { speakerId: 'narrator', text: 'It tilts its head and stares at you, as if evaluating your worth.' },
-      { speakerId: 'narrator', text: 'Slowly, it walks to your feet and sits.' },
+      { speakerId: 'narrator', text: 'Eine schlanke schwarze Katze tritt hinter einem Baum hervor. Ihre Augen leuchten schwach — Fluchenergie resoniert in ihr.' },
+      { speakerId: 'narrator', text: 'Sie neigt den Kopf und starrt dich an, als würde sie deinen Wert einschätzen.' },
+      { speakerId: 'narrator', text: 'Langsam läuft sie zu deinen Füßen und setzt sich.' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'I\'ll take care of you. What should I call you?',
+        text: 'Ich werde mich um dich kümmern. Wie soll ich dich nennen?',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'black_cat' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -64,20 +64,20 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'A large silver-grey wolf watches from between the trees. It\'s enormous — larger than any normal wolf.' },
-      { speakerId: 'narrator', text: 'Its fur ripples with faint dark energy. Yet its eyes hold no malice — just a piercing assessment.' },
-      { speakerId: 'narrator', text: 'The wolf approaches. It lowers its head in a gesture of... respect?' },
+      { speakerId: 'narrator', text: 'Ein großer silbergrauer Wolf beobachtet dich zwischen den Bäumen. Er ist riesig — größer als jeder normale Wolf.' },
+      { speakerId: 'narrator', text: 'Sein Fell kräuselt sich mit schwacher dunkler Energie. Doch seine Augen zeigen keine Bosheit — nur eine durchdringende Einschätzung.' },
+      { speakerId: 'narrator', text: 'Der Wolf nähert sich. Er senkt den Kopf in einer Geste des... Respekts?' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'I accept your companionship.',
+        text: 'Ich nehme deine Begleitung an.',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'wolf' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -89,19 +89,19 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'High above, an eagle with midnight-black wings circles. It descends with terrifying speed and lands on a branch nearby.' },
-      { speakerId: 'narrator', text: 'Its eyes are golden, sharp as blades. When it looks at you, you feel it sees through everything.' },
+      { speakerId: 'narrator', text: 'Hoch oben kreist ein Adler mit mitternachtsschwarzen Schwingen. Er steigt mit erschreckender Geschwindigkeit herab und landet auf einem nahen Ast.' },
+      { speakerId: 'narrator', text: 'Seine Augen sind golden, scharf wie Klingen. Als er dich ansieht, spürst du, dass er durch alles hindurchsieht.' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'Extend your arm. Let it come to you.',
+        text: 'Deinen Arm ausstrecken. Lass ihn zu dir kommen.',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'eagle' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -113,20 +113,20 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'You follow faint paw prints through the undergrowth until you find a fox with nine faint tails sitting in a clearing.' },
-      { speakerId: 'narrator', text: 'It\'s tiny, delicate — but the cursed energy it radiates is ancient and strange.' },
-      { speakerId: 'narrator', text: 'It speaks — not in words, but you understand: "I have been waiting for someone like you."' },
+      { speakerId: 'narrator', text: 'Du folgst schwachen Pfoten-Abdrücken durch das Unterholz, bis du einen Fuchs mit neun schwachen Schwänzen in einer Lichtung findest.' },
+      { speakerId: 'narrator', text: 'Er ist klein und zierlich — aber die Fluchenergie, die er ausstrahlt, ist uralt und seltsam.' },
+      { speakerId: 'narrator', text: 'Er spricht — nicht in Worten, aber du verstehst: "Ich habe auf jemanden wie dich gewartet."' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'I accept. Walk with me.',
+        text: 'Ich nehme es an. Geh mit mir.',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'fox' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -138,19 +138,19 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'A white tiger materializes from the morning mist. Its pelt gleams with an inner light.' },
-      { speakerId: 'narrator', text: 'Where it walks, the dark cursed energy in the air seems to dissolve.' },
+      { speakerId: 'narrator', text: 'Ein weißer Tiger materialisiert sich aus dem Morgennebel. Sein Fell leuchtet mit einem inneren Licht.' },
+      { speakerId: 'narrator', text: 'Dort, wo er geht, scheint die dunkle Fluchenergie in der Luft aufzulösen.' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'Kneel before it in respect.',
+        text: 'Vor ihm niederknien aus Respekt.',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'white_tiger' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -163,19 +163,19 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'Deep in the forest, you find a cave. Inside, a small dragon made of condensed cursed energy sleeps.' },
-      { speakerId: 'narrator', text: 'It opens one eye. It sees your cursed energy and lets out a small puff of dark flame — greeting? warning? Both?' },
+      { speakerId: 'narrator', text: 'Tief im Wald findest du eine Höhle. Darin schläft ein kleiner Drache aus verdichteter Fluchenergie.' },
+      { speakerId: 'narrator', text: 'Er öffnet ein Auge. Er sieht deine Fluchenergie und lässt ein kleines Puff dunkler Flamme aus — Begrüßung? Warnung? Beides?' },
     ],
     choices: [
       {
         id: 'c1',
-        text: 'Show it your cursed energy as a sign of trust.',
+        text: 'Zeige ihm deine Fluchenergie als Zeichen des Vertrauens.',
         nextSceneId: 'forest_arrival_001',
         effects: [{ type: 'set_flag', target: 'adopt_animal', value: 'cursed_dragon' }],
       },
       {
         id: 'c2',
-        text: 'Leave it for now.',
+        text: 'Vorerst nicht.',
         nextSceneId: 'forest_arrival_001',
       },
     ],
@@ -188,7 +188,7 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'You train among the ancient trees. The natural cursed energy here accelerates your growth.' },
+      { speakerId: 'narrator', text: 'Du trainierst zwischen den alten Bäumen. Die natürliche Fluchenergie hier beschleunigt dein Wachstum.' },
     ],
     nextSceneId: 'forest_arrival_001',
   },
@@ -199,7 +199,7 @@ export const animalScenes: SceneRegistry = {
     locationId: 'forest_outskirts',
     backgroundKey: 'bg_forest',
     lines: [
-      { speakerId: 'narrator', text: 'A forest cursed spirit emerges from the trees!' },
+      { speakerId: 'narrator', text: 'Ein Waldfluchgeist taucht aus den Bäumen auf!' },
     ],
     combatEnemyId: 'forest_spirit',
     nextSceneId: 'forest_arrival_001',

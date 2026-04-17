@@ -13,8 +13,8 @@ export interface Location {
 export const locations: Location[] = [
   {
     id: 'tokyo_jujutsu_high',
-    name: 'Tokyo Jujutsu High',
-    description: 'The prestigious school for jujutsu sorcerers. Home to Gojo, Yuji, Megumi, and Nobara.',
+    name: 'Tokioter Jujutsu-Oberschule',
+    description: 'Die renommierte Schule für Jujutsu-Zauberer. Heimat von Gojo, Yuji, Megumi und Nobara.',
     emoji: '🏫',
     backgroundKey: 'bg_tokyo_school',
     availableNPCIds: ['yuji', 'megumi', 'nobara', 'gojo', 'nanami', 'panda', 'inumaki', 'maki'],
@@ -24,7 +24,7 @@ export const locations: Location[] = [
   {
     id: 'shibuya',
     name: 'Shibuya',
-    description: 'The bustling city district where cursed spirits have awakened en masse.',
+    description: 'Der belebte Stadtbezirk, in dem Fluchgeister in Massen erwacht sind.',
     emoji: '🌆',
     backgroundKey: 'bg_shibuya',
     availableNPCIds: ['yuji', 'nanami', 'todo', 'mahito'],
@@ -34,8 +34,8 @@ export const locations: Location[] = [
   },
   {
     id: 'kyoto_jujutsu_high',
-    name: 'Kyoto Jujutsu High',
-    description: 'The rival school. Home to Todo, Maki, and other Kyoto sorcerers.',
+    name: 'Kyotoer Jujutsu-Oberschule',
+    description: 'Die Rivalenschule. Heimat von Todo, Maki und anderen Kyoto-Zauberern.',
     emoji: '⛩️',
     backgroundKey: 'bg_kyoto_school',
     availableNPCIds: ['todo', 'maki', 'yuta'],
@@ -45,8 +45,8 @@ export const locations: Location[] = [
   },
   {
     id: 'jujutsu_prison',
-    name: 'Jujutsu Prison',
-    description: 'Where dangerous sorcerers and cursed objects are contained.',
+    name: 'Jujutsu-Gefängnis',
+    description: 'Wo gefährliche Zauberer und verfluchte Objekte verwahrt werden.',
     emoji: '⛓️',
     backgroundKey: 'bg_prison',
     availableNPCIds: ['sukuna', 'geto'],
@@ -56,8 +56,8 @@ export const locations: Location[] = [
   },
   {
     id: 'cursed_womb',
-    name: 'Cursed Womb Location',
-    description: 'A place warped by a cursed spirit\'s domain. Extremely dangerous.',
+    name: 'Verfluchter Mutterschoß',
+    description: 'Ein Ort, verzerrt durch die Domäne eines Fluchgeistes. Äußerst gefährlich.',
     emoji: '💀',
     backgroundKey: 'bg_cursed_womb',
     availableNPCIds: [],
@@ -67,8 +67,8 @@ export const locations: Location[] = [
   },
   {
     id: 'hidden_inventory',
-    name: 'Hidden Inventory Site',
-    description: 'An old clan stronghold. Secrets of the past lie here.',
+    name: 'Verstecktes Lager',
+    description: 'Eine alte Clanbefestigung. Geheimnisse der Vergangenheit liegen hier verborgen.',
     emoji: '🏯',
     backgroundKey: 'bg_stronghold',
     availableNPCIds: ['nanami', 'gojo'],
@@ -78,8 +78,8 @@ export const locations: Location[] = [
   },
   {
     id: 'forest_outskirts',
-    name: 'Forest Outskirts',
-    description: 'A peaceful forest where animal companions can be found.',
+    name: 'Waldrand',
+    description: 'Ein ruhiger Wald, in dem Tierbegleiter gefunden werden können.',
     emoji: '🌲',
     backgroundKey: 'bg_forest',
     availableNPCIds: [],

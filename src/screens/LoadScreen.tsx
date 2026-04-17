@@ -9,8 +9,8 @@ export function LoadScreen() {
   return (
     <div className="min-h-screen bg-jjk-black flex flex-col items-center justify-center p-6">
       <div className="w-full max-w-md">
-        <h2 className="text-3xl font-title text-jjk-white mb-2 text-center">Load Game</h2>
-        <p className="text-jjk-gray text-center mb-8">Continue your journey as a sorcerer.</p>
+        <h2 className="text-3xl font-title text-jjk-white mb-2 text-center">Spiel laden</h2>
+        <p className="text-jjk-gray text-center mb-8">Setze deine Reise als Zauberer fort.</p>
 
         <div className="space-y-4">
           {slots.map((slot, idx) => {
@@ -24,7 +24,7 @@ export function LoadScreen() {
                       onClick={() => dispatch({ type: 'DELETE_SAVE', payload: slotNum })}
                       className="text-xs text-jjk-red hover:text-jjk-red-light"
                     >
-                      🗑 Delete
+                      🗑 Löschen
                     </button>
                   )}
                 </div>
@@ -41,11 +41,11 @@ export function LoadScreen() {
                       onClick={() => dispatch({ type: 'LOAD_GAME', payload: slotNum })}
                       className="w-full py-2 bg-jjk-red text-white rounded-lg hover:bg-jjk-red-light transition-colors text-sm"
                     >
-                      Load →
+                      Laden →
                     </button>
                   </>
                 ) : (
-                  <div className="text-jjk-gray/50 text-sm text-center py-2">Empty</div>
+                  <div className="text-jjk-gray/50 text-sm text-center py-2">Leer</div>
                 )}
               </div>
             );
@@ -55,14 +55,14 @@ export function LoadScreen() {
         {/* Save current game if playing */}
         {state.player && (
           <div className="mt-6 space-y-2">
-            <p className="text-jjk-gray text-sm text-center mb-3">Save current game:</p>
+            <p className="text-jjk-gray text-sm text-center mb-3">Aktuelles Spiel speichern:</p>
             {[1, 2, 3].map(slotNum => (
               <button
                 key={slotNum}
                 onClick={() => dispatch({ type: 'SAVE_GAME', payload: slotNum })}
                 className="w-full py-2 bg-jjk-panel border border-jjk-border text-jjk-white rounded-lg hover:border-jjk-red transition-colors text-sm"
               >
-                Save to Slot {slotNum}
+                In Slot {slotNum} speichern
               </button>
             ))}
           </div>
@@ -72,7 +72,7 @@ export function LoadScreen() {
           onClick={() => dispatch({ type: 'NAVIGATE_TO_SCREEN', payload: state.player ? 'world_map' : 'title' })}
           className="w-full mt-6 py-2 text-jjk-gray hover:text-jjk-white transition-colors text-sm"
         >
-          ← Back
+          ← Zurück
         </button>
       </div>
     </div>
