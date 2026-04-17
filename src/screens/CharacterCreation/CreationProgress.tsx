@@ -3,7 +3,7 @@ interface CreationProgressProps {
   totalSteps: number;
 }
 
-const STEP_LABELS = ['Gender', 'Appearance', 'Weapon', 'Technique', 'Name'];
+const STEP_LABELS = ['Geschlecht', 'Aussehen', 'Waffe', 'Technik', 'Name'];
 
 export function CreationProgress({ step, totalSteps }: CreationProgressProps) {
   return (

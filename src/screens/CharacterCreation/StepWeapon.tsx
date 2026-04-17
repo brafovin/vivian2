@@ -8,8 +8,8 @@ export function StepWeapon() {
   return (
     <div className="space-y-6 screen-fade-in">
       <div className="text-center">
-        <h2 className="text-2xl font-title text-jjk-white mb-2">Choose Your Weapon</h2>
-        <p className="text-jjk-gray">Your primary weapon determines your combat style.</p>
+        <h2 className="text-2xl font-title text-jjk-white mb-2">Wähle deine Waffe</h2>
+        <p className="text-jjk-gray">Deine Hauptwaffe bestimmt deinen Kampfstil.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 max-h-[52vh] overflow-y-auto pr-1">
@@ -31,15 +31,15 @@ export function StepWeapon() {
             <div className="grid grid-cols-3 gap-1 text-xs">
               <div className="text-center">
                 <div className="text-jjk-red font-bold">{w.baseDamage}</div>
-                <div className="text-jjk-gray">DMG</div>
+                <div className="text-jjk-gray">SCHADEN</div>
               </div>
               <div className="text-center">
                 <div className="text-jjk-purple-light font-bold">{w.ceMultiplier}x</div>
-                <div className="text-jjk-gray">CE</div>
+                <div className="text-jjk-gray">FE</div>
               </div>
               <div className="text-center">
                 <div className="text-jjk-blue-light font-bold">{w.speedModifier}x</div>
-                <div className="text-jjk-gray">SPD</div>
+                <div className="text-jjk-gray">TEMPO</div>
               </div>
             </div>
           </button>
@@ -47,13 +47,13 @@ export function StepWeapon() {
       </div>
 
       <div className="flex justify-between">
-        <button onClick={() => dispatch({ type: 'SET_CREATION_STEP', payload: 2 })} className="px-6 py-2 text-jjk-gray hover:text-jjk-white transition-colors">← Back</button>
+        <button onClick={() => dispatch({ type: 'SET_CREATION_STEP', payload: 2 })} className="px-6 py-2 text-jjk-gray hover:text-jjk-white transition-colors">← Zurück</button>
         <button
           onClick={() => dispatch({ type: 'SET_CREATION_STEP', payload: 4 })}
           disabled={!selected}
           className="px-8 py-3 bg-jjk-red text-white rounded-lg font-semibold disabled:opacity-40 hover:bg-jjk-red-light transition-colors"
         >
-          Next →
+          Weiter →
         </button>
       </div>
     </div>

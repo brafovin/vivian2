@@ -3,21 +3,21 @@ import { npcCharacters } from '../../data/characters';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 
 const TIER_LABELS: Record<string, { label: string; color: string }> = {
-  stranger: { label: 'Stranger', color: '#888888' },
-  acquaintance: { label: 'Acquaintance', color: '#3498db' },
-  friend: { label: 'Friend', color: '#27ae60' },
-  close_friend: { label: 'Close Friend', color: '#2ecc71' },
-  best_friend: { label: 'Best Friend', color: '#f0c040' },
-  rival: { label: 'Rival', color: '#e74c3c' },
-  enemy: { label: 'Enemy', color: '#c0392b' },
-  crush: { label: 'Crush 💕', color: '#ff69b4' },
+  stranger: { label: 'Fremder', color: '#888888' },
+  acquaintance: { label: 'Bekannter', color: '#3498db' },
+  friend: { label: 'Freund', color: '#27ae60' },
+  close_friend: { label: 'Enger Freund', color: '#2ecc71' },
+  best_friend: { label: 'Bester Freund', color: '#f0c040' },
+  rival: { label: 'Rivale ⚔️', color: '#e74c3c' },
+  enemy: { label: 'Feind 💢', color: '#c0392b' },
+  crush: { label: 'Schwarm 💕', color: '#ff69b4' },
   partner: { label: 'Partner ❤️', color: '#ff1493' },
 };
 
 export function RelationshipScreen() {
   const { state, dispatch } = useGame();
 
-  const npcs = npcCharacters.sort((a, b) => {
+  const npcs = [...npcCharacters].sort((a, b) => {
     const ra = state.relationships[a.id]?.score ?? 0;
     const rb = state.relationships[b.id]?.score ?? 0;
     return rb - ra;
@@ -26,12 +26,12 @@ export function RelationshipScreen() {
   return (
     <div className="min-h-screen bg-jjk-black flex flex-col">
       <div className="bg-jjk-dark border-b border-jjk-border px-6 py-4 flex items-center justify-between">
-        <h2 className="text-2xl font-title text-jjk-white">👥 Relationships</h2>
+        <h2 className="text-2xl font-title text-jjk-white">👥 Beziehungen</h2>
         <button
           onClick={() => dispatch({ type: 'NAVIGATE_TO_SCREEN', payload: 'world_map' })}
           className="text-jjk-gray hover:text-jjk-white transition-colors text-sm"
         >
-          ← Back to Map
+          ← Zurück zur Karte
         </button>
       </div>
 
@@ -67,23 +67,25 @@ export function RelationshipScreen() {
                   </div>
                 </div>
 
-                <ProgressBar value={score} max={100} color={npc.color} label="Bond" height="h-2" />
+                <ProgressBar value={score} max={100} color={npc.color} label="Bindung" height="h-2" />
 
-                <div className="flex gap-2 mt-3">
-                  {npc.isRomanceable && score >= 60 && !rel?.isRomanceActive && (
+                <p className="text-xs text-jjk-gray mt-2 line-clamp-2">{npc.bio}</p>
+
+                <div className="flex gap-2 mt-3 flex-wrap">
+                  {npc.isRomanceable && score >= 60 && !rel?.isRomanceActive && tier !== 'partner' && (
                     <button
                       onClick={() => dispatch({ type: 'TRIGGER_ROMANCE', payload: npc.id })}
                       className="text-xs px-2 py-1 bg-pink-900/30 border border-pink-800/50 text-pink-300 rounded hover:border-pink-500 transition-colors"
                     >
-                      💕 Romance
+                      💕 Romantik
                     </button>
                   )}
-                  {!rel?.isRival && !rel?.isEnemy && score >= 15 && (
+                  {!rel?.isRival && !rel?.isEnemy && score >= 15 && tier !== 'partner' && (
                     <button
                       onClick={() => dispatch({ type: 'SET_RIVAL', payload: npc.id })}
                       className="text-xs px-2 py-1 bg-jjk-red/10 border border-jjk-red/40 text-jjk-red rounded hover:border-jjk-red transition-colors"
                     >
-                      ⚔️ Rival
+                      ⚔️ Rivale
                     </button>
                   )}
                   {rel?.isRomanceActive && score >= 85 && tier !== 'partner' && (
@@ -91,13 +93,13 @@ export function RelationshipScreen() {
                       onClick={() => dispatch({ type: 'COMPLETE_CONFESSION', payload: npc.id })}
                       className="text-xs px-2 py-1 bg-pink-900/40 border border-pink-600/50 text-pink-300 rounded hover:border-pink-400 transition-colors"
                     >
-                      ❤️ Confess
+                      ❤️ Geständnis
                     </button>
                   )}
                 </div>
 
                 {score < 10 && (
-                  <p className="text-xs text-jjk-gray mt-2 italic">Visit them to start building a bond.</p>
+                  <p className="text-xs text-jjk-gray/60 mt-2 italic">Besuche sie/ihn, um eine Bindung aufzubauen.</p>
                 )}
               </div>
             );

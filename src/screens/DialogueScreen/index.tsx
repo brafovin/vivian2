@@ -19,7 +19,7 @@ export function DialogueScreen() {
 
   const speed = SPEED_MAP[state.settings.textSpeed];
 
-  // Typewriter effect
+  // Schreibmaschinen-Effekt
   useEffect(() => {
     if (!currentLine) { setDisplayedText(''); return; }
     if (speed === 0) {
@@ -73,22 +73,29 @@ export function DialogueScreen() {
 
   const bgClass = bgGradients[scene?.backgroundKey ?? ''] ?? 'from-jjk-black via-jjk-dark to-jjk-black';
 
-  const speakerId = currentLine?.speakerId ?? '';
-  const npc = speakerId !== 'narrator' && speakerId !== 'player' ? npcById(speakerId) : null;
-  const speakerName = npc?.name ?? (speakerId === 'narrator' ? null : state.player?.name ?? 'You');
+  // Sprecher für die aktuell angezeigte Zeile ermitteln
+  const lastVisibleLine = currentLine ?? (scene ? scene.lines[scene.lines.length - 1] : null);
+  const speakerId = lastVisibleLine?.speakerId ?? '';
+  const npc = speakerId !== 'erzähler' && speakerId !== 'spieler' && speakerId !== 'narrator' && speakerId !== 'player' ? npcById(speakerId) : null;
+  const speakerName = npc?.name ?? (
+    (speakerId === 'erzähler' || speakerId === 'narrator') ? null : state.player?.name ?? 'Du'
+  );
 
-  const leftNpcId = scene?.lines[state.dialogueLineIndex]?.portraitSide === 'left' ? speakerId : '';
-  const rightNpcId = scene?.lines[state.dialogueLineIndex]?.portraitSide === 'right' ? speakerId : '';
-  const emotion: NPCEmotion = currentLine?.emotion ?? 'neutral';
+  const portraitLine = scene?.lines[Math.min(state.dialogueLineIndex, scene.lines.length - 1)];
+  const leftNpcId = portraitLine?.portraitSide === 'left' ? speakerId : '';
+  const rightNpcId = portraitLine?.portraitSide === 'right' ? speakerId : '';
+  const emotion: NPCEmotion = lastVisibleLine?.emotion ?? 'neutral';
 
-  if (!scene || !currentLine) {
+  // Fehler-Fallback: nur wenn weder Szene noch Antwortoptionen vorhanden
+  if (!scene || (!currentLine && !showChoices)) {
     return (
-      <div className="min-h-screen bg-jjk-black flex items-center justify-center">
+      <div className="min-h-screen bg-jjk-black flex flex-col items-center justify-center gap-4">
+        <p className="text-jjk-gray">Keine Szene geladen.</p>
         <button
           onClick={() => dispatch({ type: 'NAVIGATE_TO_SCREEN', payload: 'world_map' })}
-          className="px-6 py-3 bg-jjk-red text-white rounded-lg"
+          className="px-6 py-3 bg-jjk-red text-white rounded-lg hover:bg-jjk-red-light transition-colors"
         >
-          Return to Map
+          Zur Weltkarte
         </button>
       </div>
     );
@@ -99,7 +106,7 @@ export function DialogueScreen() {
       className={`min-h-screen bg-gradient-to-br ${bgClass} flex flex-col relative overflow-hidden cursor-pointer select-none`}
       onClick={advance}
     >
-      {/* Status bar */}
+      {/* Statusleiste */}
       {state.player && (
         <div className="bg-black/60 border-b border-jjk-border/50 px-4 py-2 flex items-center justify-between text-xs text-jjk-gray">
           <span className="font-title">{state.player.name}</span>
@@ -111,12 +118,12 @@ export function DialogueScreen() {
             onClick={e => { e.stopPropagation(); dispatch({ type: 'NAVIGATE_TO_SCREEN', payload: 'world_map' }); }}
             className="text-jjk-gray hover:text-jjk-white transition-colors px-2 py-1"
           >
-            🗺️ Map
+            🗺️ Karte
           </button>
         </div>
       )}
 
-      {/* Portrait area */}
+      {/* Portraits */}
       <div className="flex-1 flex items-end justify-between px-12 pb-4 pointer-events-none">
         <div className="h-48 flex items-end">
           {leftNpcId && <NPCPortrait npcId={leftNpcId} emotion={emotion} side="left" />}
@@ -126,7 +133,7 @@ export function DialogueScreen() {
         </div>
       </div>
 
-      {/* Dialogue box */}
+      {/* Dialogbox */}
       <div className="bg-black/85 border-t border-jjk-border/60 backdrop-blur-sm p-6 min-h-[200px]">
         {speakerName && (
           <div
@@ -141,14 +148,14 @@ export function DialogueScreen() {
           </div>
         )}
 
-        {!showChoices && (
+        {!showChoices && currentLine && (
           <div className="text-jjk-white text-lg leading-relaxed min-h-[60px]">
             {displayedText}
             {isTyping && <span className="typewriter-cursor" />}
           </div>
         )}
 
-        {/* Choices */}
+        {/* Antwortoptionen */}
         {showChoices && (
           <div className="space-y-3 mt-2" onClick={e => e.stopPropagation()}>
             {choices.map(choice => (
@@ -163,10 +170,10 @@ export function DialogueScreen() {
           </div>
         )}
 
-        {/* Advance hint */}
-        {!isTyping && !showChoices && (
+        {/* Weiter-Hinweis */}
+        {!isTyping && !showChoices && currentLine && (
           <div className="text-right text-xs text-jjk-gray/60 mt-3 animate-bounce">
-            SPACE / CLICK to continue ▼
+            LEERTASTE / KLICK zum Weiterlesen ▼
           </div>
         )}
       </div>

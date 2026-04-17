@@ -17,7 +17,6 @@ export function CombatScreen() {
     }
   }, [combat?.log.length]);
 
-  // Auto-trigger enemy turn after player acts
   useEffect(() => {
     if (combat?.phase === 'enemy_turn') {
       const t = setTimeout(() => dispatch({ type: 'ENEMY_TAKE_TURN' }), 900);
@@ -43,23 +42,20 @@ export function CombatScreen() {
 
   return (
     <div className="min-h-screen bg-jjk-black flex flex-col">
-      {/* Header */}
       <div className="bg-jjk-dark border-b border-jjk-border px-6 py-3 flex items-center justify-between">
-        <span className="font-title text-jjk-red text-lg">⚔️ BATTLE</span>
-        <span className="text-jjk-gray text-sm">Turn {combat.turn}</span>
+        <span className="font-title text-jjk-red text-lg">⚔️ KAMPF</span>
+        <span className="text-jjk-gray text-sm">Runde {combat.turn}</span>
       </div>
 
-      {/* Black flash overlay */}
       {state.blackFlashActive && (
         <div className="fixed inset-0 pointer-events-none z-50 black-flash-overlay" />
       )}
 
       <div className="flex-1 flex flex-col md:flex-row gap-4 p-4">
 
-        {/* Combat area */}
         <div className="flex-1 flex flex-col gap-4">
 
-          {/* Enemy */}
+          {/* Gegner */}
           <div
             className="bg-jjk-panel border-2 rounded-xl p-5"
             style={{ borderColor: combat.enemy.color, boxShadow: `0 0 20px ${combat.enemy.color}33` }}
@@ -69,14 +65,14 @@ export function CombatScreen() {
                 <h3 className="text-xl font-title" style={{ color: combat.enemy.color }}>
                   {combat.enemy.name}
                 </h3>
-                <span className="text-xs text-jjk-gray">{combat.enemy.type.replace(/_/g, ' ').toUpperCase()}</span>
+                <span className="text-xs text-jjk-gray">{translateEnemyType(combat.enemy.type)}</span>
               </div>
               <div className="text-4xl">{getEnemyEmoji(combat.enemy.type)}</div>
             </div>
-            <ProgressBar value={combat.enemyHp} max={combat.enemyMaxHp} color={combat.enemy.color} label="HP" />
+            <ProgressBar value={combat.enemyHp} max={combat.enemyMaxHp} color={combat.enemy.color} label="LP" />
           </div>
 
-          {/* Player */}
+          {/* Spieler */}
           <div className="bg-jjk-panel border border-jjk-border rounded-xl p-4">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-full bg-jjk-red/20 border border-jjk-red flex items-center justify-center font-bold text-jjk-red">
@@ -90,12 +86,12 @@ export function CombatScreen() {
               )}
             </div>
             <div className="space-y-2">
-              <ProgressBar value={player.stats.hp} max={player.stats.maxHp} color="#c0392b" label="HP" />
-              <ProgressBar value={player.stats.cursedEnergy} max={player.stats.maxCursedEnergy} color="#6a0dad" label="CE" />
+              <ProgressBar value={player.stats.hp} max={player.stats.maxHp} color="#c0392b" label="LP" />
+              <ProgressBar value={player.stats.cursedEnergy} max={player.stats.maxCursedEnergy} color="#6a0dad" label="Fluchenergie" />
             </div>
           </div>
 
-          {/* Combat Log */}
+          {/* Kampfprotokoll */}
           <div ref={logRef} className="flex-1 bg-jjk-dark border border-jjk-border rounded-xl p-4 overflow-y-auto max-h-48 space-y-1">
             {combat.log.map((entry, i) => (
               <div
@@ -115,7 +111,7 @@ export function CombatScreen() {
           </div>
         </div>
 
-        {/* Action panel */}
+        {/* Aktionsfeld */}
         <div className="w-full md:w-64 flex flex-col gap-3">
 
           {isOver ? (
@@ -123,29 +119,29 @@ export function CombatScreen() {
               {combat.phase === 'victory' && (
                 <>
                   <div className="text-4xl mb-2">🏆</div>
-                  <h3 className="text-xl font-title text-jjk-gold mb-2">Victory!</h3>
-                  <p className="text-jjk-gray text-sm mb-4">+{combat.enemy.experienceReward} EXP</p>
+                  <h3 className="text-xl font-title text-jjk-gold mb-2">Sieg!</h3>
+                  <p className="text-jjk-gray text-sm mb-4">+{combat.enemy.experienceReward} EP</p>
                   <button onClick={() => handleEndCombat('victory')} className="w-full py-3 bg-jjk-red text-white rounded-lg font-semibold hover:bg-jjk-red-light">
-                    Continue →
+                    Weiter →
                   </button>
                 </>
               )}
               {combat.phase === 'defeat' && (
                 <>
                   <div className="text-4xl mb-2">💀</div>
-                  <h3 className="text-xl font-title text-jjk-red mb-2">Defeated</h3>
-                  <p className="text-jjk-gray text-sm mb-4">You were overwhelmed. HP restored to 30%.</p>
+                  <h3 className="text-xl font-title text-jjk-red mb-2">Besiegt</h3>
+                  <p className="text-jjk-gray text-sm mb-4">Du wurdest überwältigt. LP auf 30% wiederhergestellt.</p>
                   <button onClick={() => handleEndCombat('defeat')} className="w-full py-3 bg-jjk-panel border border-jjk-border text-jjk-white rounded-lg hover:border-jjk-gray">
-                    Return to Map
+                    Zur Weltkarte
                   </button>
                 </>
               )}
               {combat.phase === 'fled' && (
                 <>
                   <div className="text-4xl mb-2">🏃</div>
-                  <h3 className="text-xl font-title text-jjk-white mb-2">Escaped!</h3>
+                  <h3 className="text-xl font-title text-jjk-white mb-2">Entkommen!</h3>
                   <button onClick={() => handleEndCombat('fled')} className="w-full py-3 bg-jjk-panel border border-jjk-border text-jjk-white rounded-lg">
-                    Return to Map
+                    Zur Weltkarte
                   </button>
                 </>
               )}
@@ -153,17 +149,17 @@ export function CombatScreen() {
           ) : (
             <>
               <div className="text-xs text-jjk-gray text-center">
-                {isPlayerTurn ? '— Your Turn —' : '⏳ Enemy is acting...'}
+                {isPlayerTurn ? '— Dein Zug —' : '⏳ Gegner handelt...'}
               </div>
 
-              {/* Basic attack */}
+              {/* Grundangriff */}
               <button
                 disabled={!isPlayerTurn}
                 onClick={() => dispatch({ type: 'PLAYER_COMBAT_ACTION', payload: { type: 'basic_attack' } })}
                 className="py-3 px-4 bg-jjk-panel border border-jjk-border rounded-xl text-left hover:border-jjk-red hover:bg-jjk-red/10 disabled:opacity-40 transition-all"
               >
-                <div className="font-semibold text-jjk-white">{weapon?.emoji ?? '⚔️'} Basic Attack</div>
-                <div className="text-xs text-jjk-gray">Cost: 5 CE</div>
+                <div className="font-semibold text-jjk-white">{weapon?.emoji ?? '⚔️'} Grundangriff</div>
+                <div className="text-xs text-jjk-gray">Kosten: 5 FE</div>
               </button>
 
               {/* Black Flash */}
@@ -173,10 +169,10 @@ export function CombatScreen() {
                 className="py-3 px-4 bg-jjk-panel border border-amber-800/50 rounded-xl text-left hover:border-jjk-gold hover:bg-jjk-gold/5 disabled:opacity-40 transition-all"
               >
                 <div className="font-semibold text-jjk-gold">⚡ Black Flash</div>
-                <div className="text-xs text-jjk-gray">25% chance, 4x dmg</div>
+                <div className="text-xs text-jjk-gray">25% Chance, 4× Schaden</div>
               </button>
 
-              {/* Techniques */}
+              {/* Techniken */}
               {player.techniqueIds.map(tid => {
                 const tech = techniqueById(tid);
                 if (!tech) return null;
@@ -190,12 +186,16 @@ export function CombatScreen() {
                     className="py-3 px-4 bg-jjk-panel border border-jjk-purple/40 rounded-xl text-left hover:border-jjk-purple hover:bg-jjk-purple/10 disabled:opacity-40 transition-all"
                   >
                     <div className="font-semibold text-jjk-white">{tech.emoji} {tech.name}</div>
-                    <div className="text-xs text-jjk-gray">DMG: {tech.basePower} · CE: {tech.ceCost}{onCooldown ? ` · CD: ${combat.techniqueCooldowns[tid]}` : ''}</div>
+                    <div className="text-xs text-jjk-gray">
+                      Schaden: {tech.basePower} · FE: {tech.ceCost}
+                      {onCooldown ? ` · CD: ${combat.techniqueCooldowns[tid]}` : ''}
+                      {noCE && !onCooldown ? ' · Nicht genug FE' : ''}
+                    </div>
                   </button>
                 );
               })}
 
-              {/* Animal */}
+              {/* Tier */}
               {activeAnimal && (
                 <button
                   disabled={!isPlayerTurn || !canAnimal}
@@ -203,11 +203,14 @@ export function CombatScreen() {
                   className="py-3 px-4 bg-jjk-panel border border-green-800/40 rounded-xl text-left hover:border-green-500 hover:bg-green-900/10 disabled:opacity-40 transition-all"
                 >
                   <div className="font-semibold text-jjk-white">{activeAnimal.emoji} {activeAnimal.name}</div>
-                  <div className="text-xs text-jjk-gray capitalize">{activeAnimal.ability}{!canAnimal ? ` · CD: ${combat.animalCooldown}` : ''}</div>
+                  <div className="text-xs text-jjk-gray capitalize">
+                    {activeAnimal.ability}
+                    {!canAnimal ? ` · Aufladung: ${combat.animalCooldown}` : ''}
+                  </div>
                 </button>
               )}
 
-              {/* Use items */}
+              {/* Gegenstände */}
               {state.inventory.items.filter(i => i.type === 'consumable').map(item => (
                 <button
                   key={item.id}
@@ -219,13 +222,13 @@ export function CombatScreen() {
                 </button>
               ))}
 
-              {/* Flee */}
+              {/* Fliehen */}
               <button
                 disabled={!isPlayerTurn}
                 onClick={() => dispatch({ type: 'PLAYER_COMBAT_ACTION', payload: { type: 'flee' } })}
                 className="py-2 px-4 text-jjk-gray border border-jjk-border/40 rounded-xl hover:border-jjk-gray transition-all disabled:opacity-40 text-sm"
               >
-                🏃 Flee (40% chance)
+                🏃 Fliehen (40% Chance)
               </button>
             </>
           )}
@@ -242,5 +245,15 @@ function getEnemyEmoji(type: string): string {
     case 'sorcerer': return '🧙';
     case 'curse_user': return '⚫';
     default: return '👾';
+  }
+}
+
+function translateEnemyType(type: string): string {
+  switch (type) {
+    case 'cursed_spirit': return 'FLUCHGEIST';
+    case 'special_grade_curse': return 'SONDERRANG-FLUCH';
+    case 'sorcerer': return 'ZAUBERER';
+    case 'curse_user': return 'FLUCHBENUTZER';
+    default: return type.toUpperCase();
   }
 }

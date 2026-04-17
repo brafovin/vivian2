@@ -12,11 +12,11 @@ export function StepGender() {
   return (
     <div className="space-y-6 screen-fade-in">
       <div className="text-center">
-        <h2 className="text-2xl font-title text-jjk-white mb-2">Choose Your Gender</h2>
-        <p className="text-jjk-gray">Who will walk the path of a jujutsu sorcerer?</p>
+        <h2 className="text-2xl font-title text-jjk-white mb-2">Wähle dein Geschlecht</h2>
+        <p className="text-jjk-gray">Wer wird den Weg eines Jujutsu-Zauberers gehen?</p>
       </div>
       <div className="flex gap-6 justify-center mt-8">
-        {(['male', 'female'] as Gender[]).map(g => (
+        {([['male', 'Männlich', '🧑'], ['female', 'Weiblich', '👧']] as [Gender, string, string][]).map(([g, label, emoji]) => (
           <button
             key={g}
             onClick={() => select(g)}
@@ -26,8 +26,8 @@ export function StepGender() {
                 : 'border-jjk-border bg-jjk-panel hover:border-jjk-gray'
             }`}
           >
-            <span className="text-6xl">{g === 'male' ? '🧑' : '👧'}</span>
-            <span className="text-xl font-semibold capitalize text-jjk-white">{g}</span>
+            <span className="text-6xl">{emoji}</span>
+            <span className="text-xl font-semibold text-jjk-white">{label}</span>
             {selected === g && <span className="text-jjk-red text-2xl">✓</span>}
           </button>
         ))}
@@ -38,7 +38,7 @@ export function StepGender() {
           disabled={!selected}
           className="px-8 py-3 bg-jjk-red text-white rounded-lg font-semibold disabled:opacity-40 hover:bg-jjk-red-light transition-colors"
         >
-          Next →
+          Weiter →
         </button>
       </div>
     </div>
